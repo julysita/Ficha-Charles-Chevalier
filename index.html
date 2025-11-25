@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Charles Chevalier — Blue Lock</title>
+<style>
+  *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Orbitron', sans-serif;
+  }
+
+  :root{
+    --azul:#00eaff;
+    --amarillo:#fff500;
+    --bg-dark:#010409;
+  }
+
+  body{
+    background:var(--bg-dark);
+    color:white;
+    overflow-x:hidden;
+  }
+
+  /* VIDEO DE FONDO */
+  #bgVideo{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:-10;
+    filter:brightness(0.4);
+  }
+
+  /* BOTÓN MÚSICA */
+  #musicBtn{
+    position:fixed;
+    top:20px;
+    right:25px;
+    padding:12px 25px;
+    font-size:1rem;
+    border:none;
+    border-radius:10px;
+    background:rgba(0,0,0,0.65);
+    color:var(--azul);
+    cursor:pointer;
+    box-shadow:0 0 14px var(--azul);
+    transition:0.3s;
+    z-index:100;
+  }
+  #musicBtn:hover{
+    color:var(--amarillo);
+    box-shadow:0 0 20px var(--amarillo);
+  }
+
+  /* CONTENEDOR PRINCIPAL */
+  .container{
+    width:90%;
+    max-width:1400px;
+    margin:auto;
+    padding-top:90px;
+    animation:fadeIn 1.4s ease;
+  }
+
+  @keyframes fadeIn{
+    from{opacity:0; transform:translateY(40px);} 
+    to{opacity:1; transform:translateY(0);} 
+  }
+
+  /* MARCO DE IMAGEN — NUEVO DISEÑO HOLOGRÁFICO */
+  .imagen-marco{
+    width:360px;
+    height:470px;
+    margin:30px auto;
+    border:4px solid transparent;
+    border-radius:25px;
+    background:linear-gradient(135deg,var(--azul),var(--amarillo));
+    padding:4px;
+    box-shadow:0 0 40px var(--azul), 0 0 60px var(--amarillo);
+    animation:frameGlow 3s infinite alternate;
+  }
+  @keyframes frameGlow{
+    from{box-shadow:0 0 25px var(--azul);} 
+    to{box-shadow:0 0 35px var(--amarillo);} 
+  }
+
+  .imagen-inner{
+    width:100%;
+    height:100%;
+    border-radius:20px;
+    overflow:hidden;
+  }
+  .imagen-inner img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    filter:contrast(1.2) saturate(1.3);
+  }
+
+  /* FICHA — NUEVO DISEÑO CENTRAL TITAN */
+  .ficha{
+    margin-top:30px;
+    padding:40px;
+    background:rgba(0,0,0,0.55);
+    border-left:6px solid var(--azul);
+    border-right:6px solid var(--amarillo);
+    backdrop-filter:blur(10px);
+    border-radius:25px;
+    box-shadow:0 0 40px var(--azul);
+    text-align:center;
+    animation:float 5s ease-in-out infinite;
+  }
+
+  @keyframes float{
+    0%{transform:translateY(0);} 
+    50%{transform:translateY(-12px);} 
+    100%{transform:translateY(0);} 
+  }
+
+  .ficha h1{
+    color:var(--azul);
+    font-size:3rem;
+    letter-spacing:3px;
+    text-shadow:0 0 15px var(--azul);
+  }
+
+  .ficha h2{
+    color:var(--amarillo);
+    font-size:1.5rem;
+    margin:15px 0;
+    text-shadow:0 0 12px var(--amarillo);
+  }
+
+  .ficha p{
+    font-size:1.2rem;
+    margin:8px 0;
+  }
+
+  /* COLUMNAS — NUEVO DISEÑO TARJETAS NEON 3D */
+  .columnas{
+    margin-top:60px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:35px;
+  }
+
+  .columna{
+    padding:25px;
+    border-radius:25px;
+    background:rgba(0,0,0,0.55);
+    border:3px solid var(--azul);
+    box-shadow:0 0 30px var(--azul);
+    transition:0.4s ease;
+    transform-style:preserve-3d;
+  }
+
+  .columna:hover{
+    transform:scale(1.05) rotateX(8deg);
+    box-shadow:0 0 40px var(--amarillo);
+    border-color:var(--amarillo);
+  }
+
+  .columna img{
+    width:100%;
+    border-radius:20px;
+    margin-bottom:15px;
+    box-shadow:0 0 20px var(--azul);
+  }
+
+  .columna h3{
+    font-size:1.7rem;
+    color:var(--amarillo);
+    margin-bottom:12px;
+    text-shadow:0 0 10px var(--amarillo);
+  }
+
+  .columna p{
+    font-size:1rem;
+    line-height:1.5rem;
+    white-space:pre-line;
+  }
+
+  @media(max-width:768px){
+    .columnas{
+      grid-template-columns:1fr;
+    }
+    .imagen-marco{
+      width:260px;
+      height:340px;
+    }
+    .ficha h1{font-size:2.3rem;}
+  }
+</style>
+</head>
+<body>
+
+<!-- VIDEO DE FONDO -->
+<video id="bgVideo" autoplay loop muted>
+  <source src="video.mp4" type="video/mp4" />
+</video>
+
+<!-- AUDIO BOTÓN -->
+<button id="musicBtn">Reproducir</button>
+<audio id="musica">
+  <source src="Charles Chevalier (Blue Lock)  Diablillo Asesino  Lucksterr.mp3" type="audio/mp3" />
+</audio>
+
+<div class="container">
+
+  <div class="imagen-marco">
+    <div class="imagen-inner">
+      <img src="charles.jpg" alt="Charles" />
+    </div>
+  </div>
+
+  <div class="ficha">
+    <h1>Charles Chevalier</h1>
+    <h2>Edad: 15</h2>
+    <h2>Stats Totales:</h2>
+    <p>Pase: 106</p>
+    <p>Tiro: 93</p>
+    <p>Físico: 46</p>
+    <p>Regate: 75</p>
+    <p>Defensa: 76</p>
+    <p>Velocidad: 64</p>
+  </div>
+
+  <div class="columnas">
+    <div class="columna">
+      <img src="nagi.jpg" alt="Nagi Sub20" />
+      <h3>Nagi Seishiro — Sub20</h3>
+      <p>EDICIÓN BLUE LOCK ELEVEN VS SUB DE JAPÓN
+
+Despertar de Seishiro Nagi
+
+Legendario
+
+(Pasiva de Defensa – Tiro)
+
+Desde el inicio sumás +5 en todas tus estadísticas. Tus tiros ganan +13 y +5 adicionales si recibís un pase exitoso (no acumulable). Cada victoria en duelo que no sea regate vs defensa o defensa vs pase otorga +4 en tiro hasta 6 veces.
+
+Regate inicial +8; cada duelo regate vs defensa ganado suma +3 hasta 4 veces. Defensa +11; cada victoria en tiros vs defensa o defensa vs pase suma +5 hasta 3 veces.
+
+Físico +6, Pase +9, Velocidad +4. No pueden reducirte Tiro, Regate ni Defensa excepto por especialidades directamente opuestas en duelo.
+
+Control Absorbente x Volea
+
+Recibís un pase anulando duelos rivales y rematás. Ganás +6 de tiro permanente, hasta 2 veces. Si intentan interponerse, reducen -18% en defensa y se fuerza tiro vs defensa.
+
+Ejecución
+Narrar la volea mencionando “Control absorbente x Volea”. Cooldown 7 turnos globales.
+
+Control Desbordante x Regate
+
+Recibís el balón y forzás regate vs defensa reduciendo -18% defensa rival. Si ganás, obtenés +10 de tiro para esa jugada.
+
+Ejecución
+Describir el regate y mencionar “Control Desbordante x Regate”. Cooldown 7 turnos globales.
+
+Aura de Muerte
+
+Se activa ganando una ruleta 1vs1. Obtenés +6 en todas las estadísticas durante el post y reducís -10% la estadística de ruleta del rival. Forzás ruletas. Requiere un duelo mínimo por post; si no, se anula. Sin cooldown.
+
+Trampa de agujero negro
+
+Módulo I
+Recibís un pase y al primer toque enviás otro, anulando intervención rival. Obliga pase vs defensa con -18% defensa rival. La reducción no aplica si supera los 10 metros.
+
+Módulo II
+Absorbés cualquier tipo de envío, incluso anticipando si un rival quiere interceptarlo. Controlás y rematás al instante. Si un rival interviene, su defensa baja -20% y se fuerza tiro vs defensa. Puede usarse en ruleta de gol.
+
+Ejecución
+Indicar el módulo y redactar la jugada. Cooldown: Módulo I 6 turnos globales, Módulo II 9 turnos globales.
+
+Movimientos especiales en estado de flujo
+
+Tiro Giratorio
+
+Convertís un balón aéreo o un rebote en un remate imposible. Se fuerza ruleta de gol sin anulación posible. Reducción de -13 al portero. Meta Vision puede reaccionar, pero con -35% y tiro vs defensa.
+
+Ejecución
+Requiere balón aéreo o rebote. Mencionar “Mucho gusto Japón, yo soy… ¡Seishiro Nagi!”. Cooldown 9 turnos globales.
+
+Tiro de volea falsa
+
+Engaño inicial: obligás regate vs defensa, ganás +12 tiro permanente (solo 1 vez) y reducís -26% defensa rival. Luego ejecutás el tiro final reduciendo -9 al portero. Si un defensor interviene, reducen -20% defensa y velocidad y forza tiro vs defensa.
+
+Ejecución
+Describir el amague y mencionar “Tiro de Volea Falsa”. Cooldown 7 turnos globales.</p>
+    </div>
+
+    <div class="columna">
+      <img src="hiori.jpg" alt="Hiori Sub20" />
+      <h3>Hiori Yo — Sub20</h3>
+      <p>EDICIÓN PARTIDO SUB-20
+
+Calma y ritmo gélido de Hiori Yō
+
+LEGENDARIA
+
+(Pase — Regate)
+
+Calma, precisión y una frialdad que parece detener el tiempo. Mientras el campo arde en caos y los demás se consumen en prisas, vos aparecés como ese orden que corta el descontrol. Tus pases suman +17 puntos a Pase. Tienen rango perfecto de 37 metros y, más allá de eso, reducción del 15%. Cada pase concreto suma +3 puntos hasta 5 veces; luego, tus pases reducen -10 puntos a los duelos de pase vs velocidad y pase vs defensa del rival.
+
+Tu regate otorga +12 puntos, y cada rival vencido suma +3 hasta 3 veces. Velocidad y Defensa suman +10 puntos cada una. Un estilo frío y ordenado.
+
+Metavision incompleta × Visión serena
+
+Durante un instante capturás información exacta del campo. Es una lectura parcial pero precisa: trayectorias, ángulos, rutas. Tus decisiones se afinan y ganás +6 puntos en todas tus estadísticas durante el post.
+
+Ejecución
+Antes de cada acción, debés narrar cómo escaneás el campo con visión central y periférica y mencionar “Metavisión incompleta × Visión serena”. No tiene cooldown.
+
+Pase curvo extremo
+
+Un pase largo curvado con +20% en Pase. Cualquier rival que intente intervenir fuerza una ruleta de velocidad vs pase reduciendo -17% la velocidad rival. Si un defensor intenta cortar la trayectoria, su defensa baja -25%.
+
+Ejecución
+Debés tener el balón y narrar el envío indicando “Pase curvo extremo”. Cooldown de 3 turnos propios.
+
+Regate suave × Eficiencia helada
+
+Provocás y esperás la apertura. Fuerza defensa vs regate reduciendo -15% la defensa del rival. Si ganás, podés enviar un pase que otorga +8 puntos de disparo al compañero si remata al primer toque.
+
+Ejecución
+Describir el regate, la acción posterior y mencionar “Regate suave × Eficiencia helada”. Cooldown de 6 turnos globales.
+
+Uno - Dos × Salida helada
+
+Una combinación corta dentro de 2 metros. Entrega el balón, te desmarcás y recibís de vuelta. Durante la secuencia, quienes no tengan Meta Vision no pueden intervenir. Los que sí la posean deben enfrentar pase vs defensa.
+
+Ejecución
+Debés tener el balón, narrar entrega y devolución, y mencionar “Uno - Dos × Salida helada”. Cooldown de 4 turnos propios.
+
+Movimiento especial en estado de flow
+
+Cero absoluto × Creador de juego profundo
+
+En estado de flow, tus pases fuerzan pase vs velocidad rival dentro de tu rango máximo. Ganás +15% en tus estadísticas durante dos turnos. Compañeros que reciban un pase tuyo ganan +10 puntos en su siguiente acción.
+
+Ejecución
+Debés estar en flow y tener el balón. Mencionar “Cero absoluto × Creador de juego profundo”. Un uso por partido.</p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const btn = document.getElementById('musicBtn');
+  const audio = document.getElementById('musica');
+  let playing = false;
+
+  btn.addEventListener('click', () => {
+    if(!playing){
+      audio.play();
+      playing = true;
+      btn.innerText = "Pausar";
+    } else {
+      audio.pause();
+      playing = false;
+      btn.innerText = "Reproducir";
+    }
+  });
+</script>
